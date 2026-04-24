@@ -3,5 +3,4 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bulma/css/bulma.min.css';
 import App from './App';
 
-
 ReactDOM.createRoot(document.getElementById('root')).render(<App />);
