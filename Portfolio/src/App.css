@@ -8,7 +8,7 @@
 @import url('https://fonts.cdnfonts.com/css/varuna');
 
 body {
-  background-color: #121212;
+  background-color: #242424;
   color: #f0f0f0;
   font-family: 'isidora', sans-serif;
   letter-spacing: .5px;
@@ -255,28 +255,30 @@ html, body {
   margin-top: 600px;
   }
 }
+
 .devicons {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  margin-top: 420px;
-  position: absolute;
-  gap: 20px;
+  position: fixed;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
 }
 
 .devicons ul {
   display: flex;
-  justify-content: center;
+  gap: 40px;
   list-style: none;
   padding: 0;
+  margin: 0;
 }
 
 .devicons img {
-  width: 40px;
-  margin: 0 25px;
-  margin-top: 10px;
+  width: 70px;
+  height: 70px;
+  filter: drop-shadow(0 0 8px rgba(0,255,180,0.6));
 }
+
 .devicon-name {
   font-size: 16px;
   color: #f0f0f0;

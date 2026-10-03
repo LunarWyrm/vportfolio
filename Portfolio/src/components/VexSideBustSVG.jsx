@@ -1,6 +1,6 @@
 import React from "react";
 
-export default function VexSideBustSVG(props) {
+export default function VexSideBustSVG({ irisLeft = {x:0,y:0}, irisRight = {x:0,y:0}, ...props }) {
   return (
 <svg {...props} width="100%" height="100%" viewBox="0 0 842 1073" xmlns="http://www.w3.org/2000/svg" xmlSpace="preserve" fillRule="evenodd" clipRule="evenodd" strokeLinecap="round" strokeLinejoin="round" strokeMiterlimit="1.5">
     <g transform="matrix(1,0,0,1,-920.942661,-40.878777)">
@@ -217,17 +217,21 @@ export default function VexSideBustSVG(props) {
                         </g>
                     </g>
                     <g id="vexside_Eyes" transform="matrix(0.923538,0.022354,-0,0.923538,62.297306,17.214973)">
+                        
                         <g id="vexside_Eye_L" transform="matrix(1.040968,0.097285,-0.009771,0.993363,-44.589274,-93.572817)">
-                            <g transform="matrix(1.190838,-0.483198,0.423291,1.043199,-450.000961,439.893551)">
-                                <clipPath id="vexside__clip36">
-                                    <ellipse cx="1002.699" cy="590.399" rx="25.027" ry="17.597"/>
-                                </clipPath>
-                                <g clipPath="url(#vexside__clip36)">
-                                    <g transform="matrix(0.796594,0.204984,-0.287062,0.875189,611.736321,247.974038)">
-                                        <use xlinkHref="#vexside__Image37" x="555.875" y="235.052" width="57px" height="40px"/>
+                            <g id="Iris_L" transform={`translate(${irisLeft.x}, ${irisLeft.y})`}>
+                                <g transform="matrix(1.190838,-0.483198,0.423291,1.043199,-450.000961,439.893551)">
+                                    <clipPath id="vexside__clip36">
+                                        <ellipse cx="1002.699" cy="590.399" rx="25.027" ry="17.597"/>
+                                    </clipPath>
+                                    <g clipPath="url(#vexside__clip36)">
+                                        <g transform="matrix(0.796594,0.204984,-0.287062,0.875189,611.736321,247.974038)">
+                                            <use xlinkHref="#vexside__Image37" x="555.875" y="235.052" width="57px" height="40px"/>
+                                        </g>
                                     </g>
                                 </g>
                             </g>
+
                             <g id="vexside_Socket_L" transform="matrix(0.579012,-0.076281,0.079081,0.60026,372.919381,356.912894)">
                                 <path d="M993.668,439.206C1021.398,438.834 1057.89,449.254 1054.566,465.34C1050.15,486.705 1018.945,513.048 988.712,513.048C958.479,513.048 932.09,499.514 931.745,481.318C931.333,459.536 963.438,439.611 993.668,439.206Z" style={{fill:"rgb(248,246,245)"}}/>
                                 <clipPath id="vexside__clip38">
@@ -281,13 +285,15 @@ export default function VexSideBustSVG(props) {
                             </g>
                         </g>
                         <g id="vexside_Eye_R" transform="matrix(-0.874233,0.061238,-0.107233,0.953614,1756.043904,-39.522983)">
-                            <g transform="matrix(1.190838,-0.483198,0.423291,1.043199,-450.000961,439.893551)">
-                                <clipPath id="vexside__clip42">
-                                    <ellipse cx="1002.699" cy="590.399" rx="25.027" ry="17.597"/>
-                                </clipPath>
-                                <g clipPath="url(#vexside__clip42)">
-                                    <g transform="matrix(-0.892883,-0.407085,-0.438489,0.859615,1497.471684,560.821102)">
-                                        <use xlinkHref="#vexside__Image43" x="411.7" y="221.025" width="48px" height="40px"/>
+                            <g id="Iris_R" transform={`translate(${irisRight.x}, ${irisRight.y})`}>
+                                <g transform="matrix(1.190838,-0.483198,0.423291,1.043199,-450.000961,439.893551)">
+                                    <clipPath id="vexside__clip42">
+                                        <ellipse cx="1002.699" cy="590.399" rx="25.027" ry="17.597"/>
+                                    </clipPath>
+                                    <g clipPath="url(#vexside__clip42)">
+                                        <g transform="matrix(-0.892883,-0.407085,-0.438489,0.859615,1497.471684,560.821102)">
+                                            <use xlinkHref="#vexside__Image43" x="411.7" y="221.025" width="48px" height="40px"/>
+                                        </g>
                                     </g>
                                 </g>
                             </g>

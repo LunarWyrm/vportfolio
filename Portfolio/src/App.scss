@@ -1,5 +1,36 @@
+.vex-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.vex-main {
+  position: absolute;
+  right: 0;
+  bottom: 0;
 
-  
+  svg {
+    height: 100vh;
+    width: auto;
+  }
+}
+
+.vex-bust {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(0%, -10%);
+  pointer-events: none;
+
+  svg {
+    height: 60vh;
+    width: auto;
+  }
+}
+
+
+
   /* Main App Background (the Rainbow Background) */
   // .App {
   //   margin: 0;
