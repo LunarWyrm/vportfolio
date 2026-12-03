@@ -49,11 +49,18 @@ main {
   margin: 0;
   color: #f0f0f0;
   font-family: 'Orbitron', 'Montserrat', sans-serif;
-  font-size: clamp(1.25rem, 3vw, 1.8rem);
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
   font-weight: 400;
   letter-spacing: 0.08em;
   text-align: center;
   text-shadow: 0 0 8px rgba(74, 222, 128, 0.4), 0 0 18px rgba(34, 211, 238, 0.22);
+}
+
+@media screen and (max-width: 600px) {
+  .site-title-bar h1 {
+    font-size: clamp(1.75rem, 7vw, 2.4rem);
+    letter-spacing: 0.04em;
+  }
 }
 
 .speed-streaks {
