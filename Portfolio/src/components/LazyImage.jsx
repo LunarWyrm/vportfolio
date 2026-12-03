@@ -7,6 +7,9 @@ export default function LazyImage({ src, alt, className, width, height, ...props
     className,
     width && height && width / height >= 1.2 ? 'artwork-wide' : '',
   ].filter(Boolean).join(' ');
+  const imageSrc = src.startsWith('/')
+    ? `${import.meta.env.BASE_URL}${src.slice(1)}`
+    : src;
 
   useEffect(() => {
     const image = imageRef.current;
@@ -35,7 +38,7 @@ export default function LazyImage({ src, alt, className, width, height, ...props
     <img
       {...props}
       ref={imageRef}
-      src={shouldLoad ? src : undefined}
+      src={shouldLoad ? imageSrc : undefined}
       alt={alt}
       className={imageClasses || undefined}
       width={width}
