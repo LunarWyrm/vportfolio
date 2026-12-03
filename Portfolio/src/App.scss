@@ -16,21 +16,6 @@
   }
 }
 
-.vex-bust {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(0%, -10%);
-  pointer-events: none;
-
-  svg {
-    height: 60vh;
-    width: auto;
-  }
-}
-
-
-
   /* Main App Background (the Rainbow Background) */
   // .App {
   //   margin: 0;
@@ -74,4 +59,3 @@
   //   animation: rainbow 10s ease infinite;
   //   z-index: -1; /* Ensure the rainbow is behind everything */
   // }
-

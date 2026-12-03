@@ -7,14 +7,23 @@ function CubeCanvas() {
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
+    const mobileQuery = window.matchMedia('(max-width: 700px)');
+    let cubes = [];
     let animId;
 
     const resize = () => {
       canvas.width = canvas.offsetWidth;
       canvas.height = canvas.offsetHeight;
+      if (cubes.length) {
+        const cubeCount = mobileQuery.matches ? 28 : 55;
+        if (cubes.length !== cubeCount) {
+          cubes = Array.from({ length: cubeCount }, () => new Cube());
+        } else {
+          cubes.forEach((cube) => cube.reset(true));
+        }
+      }
     };
     resize();
-    window.addEventListener('resize', resize);
 
     const BASE_VERTS = [
       [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
@@ -35,6 +44,20 @@ function CubeCanvas() {
 
       reset(init = false) {
         const o = origin();
+
+        if (mobileQuery.matches) {
+          this.vx = (Math.random() - 0.5) * 0.16;
+          this.vy = 0.35 + Math.random() * 0.4;
+          this.x = Math.random() * canvas.width;
+          this.y = init ? Math.random() * canvas.height : -24;
+          this.rx = Math.random() * Math.PI * 2;
+          this.ry = Math.random() * Math.PI * 2;
+          this.rz = Math.random() * Math.PI * 2;
+          this.drx = (Math.random() - 0.5) * 0.004;
+          this.dry = (Math.random() - 0.5) * 0.006;
+          this.drz = (Math.random() - 0.5) * 0.003;
+          return;
+        }
 
         // Emit within narrow cone pointing left
         const spread = (Math.PI / 180) * 50;
@@ -63,11 +86,16 @@ function CubeCanvas() {
       }
 
       get progress() {
+        if (mobileQuery.matches) {
+          return Math.max(0, Math.min(1, this.y / canvas.height));
+        }
+
         const o = origin();
         return Math.max(0, Math.min(1, (o.x - this.x) / o.x));
       }
 
       get size() {
+        if (mobileQuery.matches) return 16 + this.progress * 20;
         return 8 + this.progress * 44;
       }
 
@@ -95,7 +123,11 @@ function CubeCanvas() {
         this.rx += this.drx;
         this.ry += this.dry;
         this.rz += this.drz;
-        if (this.x < -this.size * 3 || this.y < -this.size * 3 || this.y > canvas.height + this.size * 3) {
+        if (mobileQuery.matches) {
+          if (this.y > canvas.height + this.size * 3) this.reset(false);
+          if (this.x < -this.size * 3) this.x = canvas.width + this.size * 3;
+          if (this.x > canvas.width + this.size * 3) this.x = -this.size * 3;
+        } else if (this.x < -this.size * 3 || this.y < -this.size * 3 || this.y > canvas.height + this.size * 3) {
           this.reset(false);
         }
       }
@@ -123,7 +155,8 @@ function CubeCanvas() {
       }
     }
 
-    const cubes = Array.from({ length: 55 }, () => new Cube());
+    cubes = Array.from({ length: mobileQuery.matches ? 28 : 55 }, () => new Cube());
+    window.addEventListener('resize', resize);
 
     const loop = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -159,120 +192,47 @@ const CLIP_REVERSE = 'polygon(0% 0%, calc(100% - 26px) 0%, 100% 100%, 26px 100%)
 
 function NavTabs({ currentPage, handlePageChange }) {
   const pages = ['Home', 'Story', 'Art', 'Projects', 'Contact'];
-  
-  const tabRefs = useRef({});
-  
-  useEffect(() => {
-            if (!onFocusTargetChange) return;
-
-            const el = tabRefs.current[currentPage];
-            if (!el) return;
-
-            const rect = el.getBoundingClientRect();
-            const target = {
-              x: rect.left + rect.width / 2,
-              y: rect.top + rect.height / 2,
-            };
-
-            onFocusTargetChange(target);
-          }, [currentPage]);
 
   return (
-    <div style={{
-      position: 'fixed',
-      inset: 0,
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      pointerEvents: 'none',
-      zIndex: 10,
-    }}>
-      <CubeCanvas />
+    <>
+      {currentPage === 'Home' && (
+        <div className="home-cube-overlay">
+          <CubeCanvas />
+        </div>
+      )}
+      <div className={`portfolio-nav-overlay${currentPage === 'Home' ? ' home-nav-overlay' : ''}`}>
 
-      <nav style={{
-        position: 'relative',
-        zIndex: 20,
-        pointerEvents: 'auto',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '10px',
-      }}>
-        {pages.map((page, i) => {
+      <nav className="portfolio-nav">
+        {pages.map((page, index) => {
           const active = currentPage === page;
-          const flipped = i % 2 !== 0;
+          const flipped = index % 2 !== 0;
           const clip = flipped ? CLIP_REVERSE : CLIP_NORMAL;
-          const rotate = flipped ? 'rotate(4deg)' : 'rotate(-4deg)';
-          const offset = flipped ? 'translateX(32px)' : 'translateX(-32px)';
 
           return (
             <div
               key={page}
-              ref={el => (tabRefs.current[page] = el)}
-              style={{
-                position: 'relative',
-                transform: `${offset} ${rotate}`,
-              }}
+              className={`portfolio-nav-item${currentPage === 'Home' ? ` home-nav-item home-nav-item-${index}` : ''}`}
             >
               {/* Glow layer */}
               {active && (
-                <div style={{
-                  position: 'absolute',
-                  inset: '-4px',
-                  clipPath: clip,
-                  background: 'linear-gradient(90deg, #22d3ee, #4ade80)',
-                  filter: 'blur(7px)',
-                  opacity: 1,
-                  zIndex: 0,
-                }} />
+                <div
+                  className="portfolio-nav-glow"
+                  style={{ clipPath: clip }}
+                />
               )}
 
               {/* Tab */}
               <a
                 href={`#${page.toLowerCase()}`}
-                onClick={() => handlePageChange(page)}
-                style={{
-                  position: 'relative',
-                  zIndex: 1,
-                  display: 'block',
-                  width: '340px',
-                  padding: '20px 60px',
-                  clipPath: clip,
-                  background: '#ffffff',
-                  textDecoration: 'none',
-                  textAlign: 'center',
-                  fontFamily: '"Montserrat", sans-serif',
-                  fontSize: '35px',
-                  fontWeight: active ? 800 : 700,
-                  letterSpacing: '-0.01em',
-                  cursor: 'pointer',
-                  filter: active
-                    ? 'drop-shadow(0 0 18px rgba(34,211,238,0.7)) drop-shadow(0 0 32px rgba(74,222,128,0.45))'
-                    : 'drop-shadow(0 3px 8px rgba(0,0,0,0.6))',
-                  transition: 'filter 0.2s ease',
+                onClick={(event) => {
+                  event.preventDefault();
+                  handlePageChange(page);
+                  window.history.replaceState(null, '', `#${page.toLowerCase()}`);
                 }}
-                onMouseEnter={e => {
-                  if (!active) e.currentTarget.style.filter = 'drop-shadow(0 3px 14px rgba(34,211,238,0.3)) drop-shadow(0 3px 8px rgba(0,0,0,0.5))';
-                }}
-                onMouseLeave={e => {
-                  if (!active) e.currentTarget.style.filter = 'drop-shadow(0 3px 8px rgba(0,0,0,0.6))';
-                }}
+                className={`portfolio-nav-link${active ? ' active' : ''}`}
+                style={{ clipPath: clip }}
               >
-                <span
-                  style={
-                    active
-                      ? {
-                          background: "linear-gradient(90deg, #4ade80, #22d3ee)",
-                          WebkitBackgroundClip: "text",
-                          WebkitTextFillColor: "transparent",
-                          backgroundClip: "text",
-                          textTransform: "uppercase",
-                        }
-                      : {
-                          color: "#111111",
-                          textTransform: "uppercase",
-                        }
-                  }
-                >
+                <span>
                   {page}
                 </span>
 
@@ -281,7 +241,8 @@ function NavTabs({ currentPage, handlePageChange }) {
           );
         })}
       </nav>
-    </div>
+      </div>
+    </>
   );
 }
 

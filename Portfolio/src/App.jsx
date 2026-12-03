@@ -1,27 +1,37 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PortfolioContainer from "./components/PortfolioContainer";
 import NavTabs from "./components/NavTabs";
-import VexEyes from "./components/VexEyes";
 
 import './App.css';
 import './App.scss';
 
 function App() {
   const [currentPage, setCurrentPage] = useState("Home");
-  const [focusTarget, setFocusTarget] = useState(null);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const transitionTimer = useRef(null);
+
+  useEffect(() => () => clearTimeout(transitionTimer.current), []);
+
+  const handlePageChange = (page) => {
+    if (page === currentPage) return;
+
+    clearTimeout(transitionTimer.current);
+    setCurrentPage(page);
+    setIsTransitioning(true);
+    transitionTimer.current = setTimeout(() => setIsTransitioning(false), 520);
+  };
 
   return (
-    <>
-      <NavTabs
-        currentPage={currentPage}
-        handlePageChange={setCurrentPage}
-        onFocusTargetChange={setFocusTarget}
-      />
-
-      <VexEyes focusTarget={focusTarget} />
-
-      <PortfolioContainer currentPage={currentPage} />
-    </>
+    <PortfolioContainer
+      currentPage={currentPage}
+      isTransitioning={isTransitioning}
+      navigation={
+        <NavTabs
+          currentPage={currentPage}
+          handlePageChange={handlePageChange}
+        />
+      }
+    />
   );
 }
 
